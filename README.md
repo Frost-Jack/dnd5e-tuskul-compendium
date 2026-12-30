@@ -1,71 +1,37 @@
-![](https://img.shields.io/badge/Foundry-v10-informational)
-<!--- Downloads @ Latest Badge -->
-<!--- replace <user>/<repo> with your username/repository -->
-<!--- ![Latest Release Download Count](https://img.shields.io/github/downloads/<user>/<repo>/latest/module.zip) -->
+# Tuskul для D&D 5e
 
-<!--- Forge Bazaar Install % Badge -->
-<!--- replace <your-module-name> with the `name` in your manifest -->
-<!--- ![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2F<your-module-name>&colorB=4aa94a) -->
+Модуль `dnd5e-tuskul-compendium` для Foundry VTT 13 и D&D 5e 5.3.3–5.3.x. Игровые правила 2014 года. Содержит 20 рас и вариантов, 49 особенностей народов, черту «Сновидец», предысторию «Затронутый травами», 34 заклинания и 6 предметов снаряжения.
 
+## Установка
 
-# How to use this Template to create a versioned Release
+1. В установщике модулей Foundry вставьте [ссылку на манифест](https://github.com/Frost-Jack/dnd5e-tuskul-compendium/releases/latest/download/module.json) и нажмите «Установить». Для ручной установки распакуйте **module.zip из релиза** в `Data/modules/dnd5e-tuskul-compendium/`. Файл `module.json` должен лежать непосредственно в этой папке.
+2. Перезапустите Foundry. В нужном мире D&D 5e откройте управление модулями и включите **D&D5e • Tuskul. Расы и черты**. Laaru, Midi-QOL и другие модули для работы не нужны.
+3. Откройте компендиум **Тускул. Расы и черты** из модуля Tuskul. Перетащите расу или предысторию на лист персонажа и пройдите шаги развития. Не отключайте автоматическое развитие персонажей в настройках системы.
 
-1. Open your repository's releases page.
+Модуль регистрирует 11 языков и вариантов понимания в каждом мире, где он включён. Для переноса используйте весь модуль. Если скопировать только предметы, регистрация языков и обработчики действий останутся в исходном мире. Встроенные ссылки и выдача берут данные из компендиума модуля.
 
-![Where to click to open repository releases.](https://user-images.githubusercontent.com/7644614/93409301-9fd25080-f864-11ea-9e0c-bdd09e4418e4.png)
+Старый компендиум мира и уже созданные персонажи остаются без изменений. Выданные ранее мировые версии особенностей не заменяются автоматически. Для новых персонажей используйте записи из модуля. Не добавляйте на один лист сразу две версии расы.
 
-2. Click "Draft a new release"
+## Как играть
 
-![Draft a new release button.](https://user-images.githubusercontent.com/7644614/93409364-c1333c80-f864-11ea-89f1-abfcb18a8d9f.png)
+- **Наследие Берегущего** определяет направление при получении и после продолжительного отдыха. Действие «Направленность сил» позволяет перебросить 1к4 вручную. Результат и направление появляются в чате. Повторный бросок может дать прежнее направление. Он не восстанавливает заряды.
+- На 1–2 выпадает Исцеление, на 3–4 Кара. С 3-го уровня выдаётся первое заклинание, с 5-го добавляется второе. Смена направления убирает только выданные модулем заклинания предыдущего направления. «Слово сияния» доступно всегда. Запас применений равен бонусу мастерства. Для «Горящего клинка» выберите создание клинка, затем используйте отдельное действие удара без повторного расхода.
+- **Сновидец** запрашивает Сл и проводит проверки Харизмы и Мудрости. При первом провале до конца текущих игровых суток появляется эффект-напоминание. Повторный провал обновляет его. Отдых остаётся доступен, истощение и последствия определяет мастер.
+- **Пугающее естество** учитывает выделенные цели. Для «Правильного гардероба» включите в название тяжёлого доспеха слово «ирохийский». Для проверки расстояния у «Успокаивающей шерсти» разместите токены на активной сцене.
+- Ведущий определяет прямой солнечный свет, сюжетные последствия и условия без меток в данных источника. В таких случаях выберите преимущество или помеху вручную. При распределении +2 по выбору отдайте оба очка одной разрешённой характеристике. Для скелорца выберите две разные характеристики.
 
-3. Fill out the release version as the tag name.
+## Сборка из исходников
 
-If you want to add details at this stage you can, or you can always come back later and edit them.
+Нужны Node.js 22 или 24 и npm. Из корня репозитория выполните
 
-![Release Creation Form](https://user-images.githubusercontent.com/7644614/93409543-225b1000-f865-11ea-9a19-f1906a724421.png)
+```sh
+npm ci --ignore-scripts
+npm test
+npm run build
+```
 
-4. Hit submit.
+Исходные записи находятся в `data/tuskul.json`. Сборка формирует LevelDB во временной папке, распаковывает полученный архив и сравнивает все записи с исходными. Результаты находятся в `dist/module.json` и `dist/module.zip`. Установленная база при сборке не меняется. Архив исходников GitHub не содержит собранного компендиума.
 
-5. Wait a few minutes.
+GitHub Actions проверяет сборку при push и pull request. При публикации релиза файлы прикладываются к нему. Версия берётся из тега вида `v1.0.0`, адреса загрузки строятся по имени текущего репозитория.
 
-A Github Action will run to populate the `module.json` and `module.zip` with the correct urls that you can then use to distribute this release. You can check on its status in the "Actions" tab.
-
-![Actions Tab](https://user-images.githubusercontent.com/7644614/93409820-c1800780-f865-11ea-8c6b-c3792e35e0c8.png)
-
-6. Grab the module.json url from the release's details page.
-
-![image](https://user-images.githubusercontent.com/7644614/93409960-10c63800-f866-11ea-83f6-270cc5d10b71.png)
-
-This `module.json` will only ever point at this release's `module.zip`, making it useful for sharing a specific version for compatibility purposes.
-
-7. You can use the url `https://github.com/<user>/<repo>/releases/latest/download/module.json` to refer to the manifest.
-
-This is the url you want to use to install the module typically, as it will get updated automatically.
-
-# How to List Your Releases on Package Admin
-
-To request a package listing for your first release, go to the [Package Submission Form](https://foundryvtt.com/packages/submit) (accessible via a link at the bottom of the "[Systems and Modules](https://foundryvtt.com/packages/)" page on the Foundry website).
-
-Fill in the form. "Package Name" must match the name in the module manifest.  Package Title will be the display name for the package.  Package URL should be your repo URL.
-![image](https://user-images.githubusercontent.com/36359784/120664263-b49e5500-c482-11eb-9126-af7006389903.png)
-
-
-One of the Foundry staff will typically get back to you with an approval or any further questions within a few days, and give you access to the package admin pages.
-
-Once you have access to the [module admin page](https://foundryvtt.com/admin/packages/package/), you can release a new version by going into the page for your module, scrolling to the bottom, and filling in a new Package Version.
-
-When listing a new version, Version should be the version number you set above, and the Manifest URL should be the manifest __for that specific version__ (do not use /latest/ here).
-![image](https://user-images.githubusercontent.com/36359784/120664346-c4b63480-c482-11eb-9d8b-731b50d70939.png)
-
-> ### :warning: Important :warning:
-> 
-> It is very important that you use the specific release manifest url, and not the `/latest` url here. For more details about why this is important and how Foundry Installs/Updates packages, read [this wiki article](https://foundryvtt.wiki/en/development/guides/releases-and-history).
-
-Clicking "Save" in the bottom right will save the new version, which means that anyone installing your module from within Foundry will get that version, and a post will be generated in the #release-announcements channel on the official Foundry VTT Discord.
-
-
-# FoundryVTT Module
-
-Does something, probably
-
-## Changelog
+Для проверки в Foundry создайте временного персонажа, добавьте вариант Берегущего, повысьте уровень до 3 и 5. Сверьте обе пары заклинаний и расход заряда. Затем добавьте предысторию, провалите проверку Сновидца и убедитесь, что отдых доступен.
